@@ -153,6 +153,11 @@ def handle(name: str, cfg: Config, cloud: Cloud, args: list) -> None:
     package_name = util.get_cfg_option_str(
         puppet_cfg, "package_name", puppet_package
     )
+
+    puppet_bin = util.get_cfg_option_str(
+        puppet_cfg, "bin_path", puppet_bin
+    )
+
     if not install and version:
         LOG.warning(
             "Puppet install set to false but version supplied, doing nothing."
